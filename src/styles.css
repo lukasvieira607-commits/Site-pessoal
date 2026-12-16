@@ -1,0 +1,427 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system: "Circuito noturno".
+ * Sistema escuro e tecnológico: canvas azul-noite, uma cor de destaque (ciano
+ * elétrico) apoiada por um violeta usado só em gradientes. Space Grotesk nos
+ * títulos, Manrope no texto corrido e JetBrains Mono nos rótulos técnicos.
+ * Os efeitos são feitos só com CSS (grade, brilho e bordas), sem JavaScript,
+ * para não custar desempenho.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Escala neutra, levemente azulada (matiz 268). Do mais escuro ao mais claro. */
+  --color-obsidian: oklch(0.14 0.02 268);
+  --color-onyx: oklch(0.165 0.022 268);
+  --color-carbon: oklch(0.2 0.025 268);
+  --color-graphite: oklch(0.27 0.03 268);
+  --color-slate: oklch(0.34 0.035 268);
+  --color-smoke: oklch(0.44 0.03 268);
+  --color-ash: oklch(0.64 0.025 268);
+  --color-steel: oklch(0.68 0.025 268);
+  --color-fog: oklch(0.73 0.02 268);
+  --color-mist: oklch(0.79 0.018 268);
+  --color-silver: oklch(0.87 0.012 268);
+  --color-bone: oklch(0.93 0.008 268);
+  --color-paper: oklch(0.985 0.004 268);
+
+  /* Cores de destaque: ciano (principal) e violeta (apoio em gradientes). */
+  --color-signal: oklch(0.83 0.145 205);
+  --color-signal-2: oklch(0.7 0.19 295);
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.75rem;
+  --background: oklch(0.14 0.02 268);
+  --foreground: oklch(0.93 0.008 268);
+  --card: oklch(0.165 0.022 268);
+  --card-foreground: oklch(0.93 0.008 268);
+  --popover: oklch(0.2 0.025 268);
+  --popover-foreground: oklch(0.93 0.008 268);
+  --primary: oklch(0.83 0.145 205);
+  --primary-foreground: oklch(0.16 0.03 268);
+  --secondary: oklch(0.2 0.025 268);
+  --secondary-foreground: oklch(0.93 0.008 268);
+  --muted: oklch(0.2 0.025 268);
+  --muted-foreground: oklch(0.73 0.02 268);
+  --accent: oklch(0.83 0.145 205);
+  --accent-foreground: oklch(0.16 0.03 268);
+  --destructive: oklch(0.7 0.19 25);
+  --destructive-foreground: oklch(0.985 0.004 268);
+  --border: oklch(0.27 0.03 268);
+  --input: oklch(0.34 0.035 268);
+  --ring: oklch(0.83 0.145 205);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    /* Brilho ambiente fixo no topo da página, sem custo de rolagem. */
+    background-image:
+      radial-gradient(
+        ellipse 70% 40% at 85% -5%,
+        color-mix(in oklab, var(--color-signal) 13%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 60% 35% at 5% 0%,
+        color-mix(in oklab, var(--color-signal-2) 12%, transparent),
+        transparent 70%
+      );
+    background-repeat: no-repeat;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-signal) 35%, transparent);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1216px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* Rótulo técnico em monoespaçada, com um ponto luminoso à esquerda. */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-signal);
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--color-signal);
+    box-shadow: 0 0 10px var(--color-signal);
+  }
+}
+
+@utility rule-top {
+  border-top: 1px solid var(--color-graphite);
+}
+
+/* Texto com gradiente ciano para violeta, usado em palavras-chave de títulos. */
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--color-signal) 10%, var(--color-signal-2) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Grade técnica decorativa, esmaecida nas bordas por uma máscara. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--color-slate) 55%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-slate) 55%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 25%, transparent 78%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 25%, transparent 78%);
+}
+
+@utility btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 13px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+@utility btn-primary {
+  background: var(--color-signal);
+  color: oklch(0.16 0.03 268);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-signal) 60%, transparent);
+  &::after {
+    content: "→" / "";
+    transition: transform 0.2s ease;
+  }
+  &:hover {
+    background: oklch(0.88 0.13 205);
+    box-shadow:
+      0 0 0 1px var(--color-signal),
+      0 8px 30px -6px color-mix(in oklab, var(--color-signal) 55%, transparent);
+    &::after {
+      transform: translateX(3px);
+    }
+  }
+}
+
+@utility btn-ghost {
+  border: 1px solid var(--color-signal);
+  color: var(--color-signal);
+  &:hover {
+    background: color-mix(in oklab, var(--color-signal) 12%, transparent);
+  }
+}
+
+@utility btn-quiet {
+  border: 1px solid var(--color-slate);
+  background: color-mix(in oklab, var(--color-carbon) 60%, transparent);
+  color: var(--color-bone);
+  &:hover {
+    border-color: var(--color-signal);
+    color: var(--color-paper);
+    background: color-mix(in oklab, var(--color-signal) 8%, transparent);
+  }
+}
+
+/* Superfície padrão de cartão: vidro escuro com borda fina e brilho no hover. */
+@utility card-surface {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-carbon) 70%, transparent),
+    var(--color-onyx)
+  );
+  border: 1px solid var(--color-graphite);
+  border-radius: 14px;
+  padding: 24px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Variante interativa: o cartão sobe levemente e ganha brilho ciano. */
+@utility card-lift {
+  &:hover {
+    border-color: color-mix(in oklab, var(--color-signal) 45%, var(--color-graphite));
+    box-shadow: 0 18px 50px -24px color-mix(in oklab, var(--color-signal) 45%, transparent);
+    transform: translateY(-3px);
+  }
+}
+
+/* Quadrado de ícone dos cartões. */
+@utility icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  color: var(--color-signal);
+  background: color-mix(in oklab, var(--color-signal) 10%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-signal) 28%, transparent);
+}
+
+/* Marca do logotipo: quadrado com gradiente e iniciais em monoespaçada. */
+@utility logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: oklch(0.16 0.03 268);
+  background: linear-gradient(135deg, var(--color-signal), var(--color-signal-2));
+  box-shadow: 0 0 22px -4px color-mix(in oklab, var(--color-signal) 70%, transparent);
+}
+
+/* Chip em monoespaçada para tags técnicas. */
+@utility tag-mono {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  border: 1px solid var(--color-graphite);
+  background: color-mix(in oklab, var(--color-carbon) 70%, transparent);
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-fog);
+}
+
+/* Cantos de "mira" ao redor de um elemento, como em um visor técnico. */
+@utility frame-corners {
+  position: relative;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--color-signal);
+    pointer-events: none;
+    z-index: 2;
+  }
+  &::before {
+    top: -7px;
+    left: -7px;
+    border-right: 0;
+    border-bottom: 0;
+    border-top-left-radius: 8px;
+  }
+  &::after {
+    right: -7px;
+    bottom: -7px;
+    border-left: 0;
+    border-top: 0;
+    border-bottom-right-radius: 8px;
+  }
+}
+
+@utility reveal {
+  animation: reveal-up 0.6s ease both;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Pulso suave do indicador de status. */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-signal) 60%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+@utility status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-signal);
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Brilho radial usado atrás do bloco de chamada final. */
+@utility glow-cta {
+  background:
+    radial-gradient(
+      ellipse 60% 70% at 50% 0%,
+      color-mix(in oklab, var(--color-signal) 20%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 55% at 100% 100%,
+      color-mix(in oklab, var(--color-signal-2) 20%, transparent),
+      transparent 70%
+    );
+}
+
+/* Halo suave atrás da foto principal, sem usar filtros de desfoque. */
+@utility glow-photo {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--color-signal) 22%, transparent),
+    color-mix(in oklab, var(--color-signal-2) 12%, transparent) 55%,
+    transparent 100%
+  );
+}
