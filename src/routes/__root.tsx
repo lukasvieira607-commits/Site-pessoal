@@ -19,21 +19,22 @@ import { site, whatsappLink } from "@/lib/site";
 /** Página exibida quando a rota não existe, com caminhos de volta ao site. */
 function NotFoundComponent() {
   return (
-    <div className="relative isolate flex min-h-[70vh] items-center justify-center overflow-hidden px-5 py-24">
-      <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10" />
+    <div className="flex min-h-[70vh] items-center justify-center px-5 py-24">
       <div className="max-w-xl text-center">
-        <p className="font-mono text-7xl font-medium text-gradient md:text-8xl">404</p>
-        <h1 className="mt-6 text-[34px] leading-[1.1] text-paper md:text-[52px]">
-          Essa página saiu do mapa
+        <p className="font-display text-[clamp(96px,18vw,200px)] italic leading-none text-clay">
+          404
+        </p>
+        <h1 className="mt-4 text-[clamp(32px,5vw,56px)] leading-[1.05] text-ink">
+          Essa página não existe
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-mist">
-          Mas podemos levar você de volta ao lugar certo
+        <p className="mt-4 text-lg leading-relaxed text-bark">
+          O endereço pode ter mudado ou ter sido digitado errado.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link to="/" className="btn-base btn-primary">
             Voltar para o início
           </Link>
-          <a href={whatsappLink()} rel="noopener" className="btn-base btn-quiet">
+          <a href={whatsappLink()} rel="noopener" className="btn-base btn-ghost">
             Falar comigo
           </a>
         </div>
@@ -51,12 +52,12 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-5">
+    <div className="flex min-h-screen items-center justify-center bg-paper px-5">
       <div className="max-w-md text-center">
         <p className="eyebrow">Erro inesperado</p>
-        <h1 className="mt-5 text-3xl text-paper">Esta página não carregou</h1>
-        <p className="mt-3 text-base leading-relaxed text-mist">
-          Algo deu errado do nosso lado. Tente atualizar a página ou volte para o início
+        <h1 className="mt-5 text-4xl text-ink">Esta página não carregou</h1>
+        <p className="mt-3 text-base leading-relaxed text-bark">
+          Algo deu errado do nosso lado. Tente atualizar a página ou volte para o início.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button
@@ -67,9 +68,9 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
             }}
             className="btn-base btn-primary"
           >
-            Tentar novamente
+            Tentar de novo
           </button>
-          <a href="/" className="btn-base btn-quiet">
+          <a href="/" className="btn-base btn-ghost">
             Ir para o início
           </a>
         </div>
@@ -86,8 +87,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: `Criação de Sites Profissionais | ${site.marca}` },
       { name: "description", content: site.descricao },
       { name: "author", content: site.nome },
-      { name: "theme-color", content: "#0b0d17" },
-      { name: "color-scheme", content: "dark" },
+      { name: "theme-color", content: "#e9e5db" },
+      { name: "color-scheme", content: "light" },
       { property: "og:site_name", content: site.marca },
       { property: "og:locale", content: "pt_BR" },
       { property: "og:type", content: "website" },
@@ -99,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap",
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
@@ -149,7 +150,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <a
         href="#conteudo"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-signal focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-obsidian"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-paper"
       >
         Pular para o conteúdo
       </a>

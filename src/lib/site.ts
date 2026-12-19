@@ -6,7 +6,7 @@ export const site = {
   pais: "Brasil",
   atuacao: "Criação de sites profissionais",
   descricao:
-    "Crio sites profissionais que ajudam negócios a transmitir confiança, apresentar seus serviços e transformar presença digital em novas oportunidades",
+    "Sites para negócios locais, pequenas empresas e profissionais autônomos. Rápidos no celular, claros de ler e fáceis de manter.",
   whatsapp: "82 98211-6229",
   whatsappNumero: "5582982116229",
   email: "lukasvieira607@gmail.com",

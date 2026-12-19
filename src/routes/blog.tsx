@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Section } from "@/components/section";
 import { FinalCta } from "@/components/final-cta";
+import { Ledger, LedgerRow } from "@/components/ledger";
+import { Reveal } from "@/components/reveal";
+import { Section } from "@/components/section";
 import { site } from "@/lib/site";
 
 export const Route = createFileRoute("/blog")({
@@ -27,47 +29,53 @@ export const Route = createFileRoute("/blog")({
   component: Blog,
 });
 
-// Estrutura pronta para artigos reais. Cada item vira uma rota /blog/$slug
-// quando o conteúdo for escrito — nenhum artigo é gerado automaticamente.
+/** Artigos publicados. Adicione objetos aqui quando houver textos. */
 const artigos: { slug: string; titulo: string; categoria: string; resumo: string }[] = [];
 
-/** Página do blog: lista de artigos ou estado vazio enquanto não há publicações. */
+/** Página do blog: lista de artigos ou aviso enquanto não há publicações. */
 function Blog() {
   return (
     <>
       <Section
         titleAs="h1"
         eyebrow="Blog"
-        title="Conteúdos sobre sites e presença digital"
-        intro="Este espaço é reservado para artigos originais sobre criação de sites, presença digital e SEO. Os textos serão publicados conforme forem escritos, sem conteúdo gerado em escala"
+        title={
+          <>
+            Artigos sobre sites, presença digital e <em>SEO</em>
+          </>
+        }
+        intro="Os textos saem conforme eu os escrevo, sem publicação em série."
       >
         {artigos.length === 0 ? (
-          <div className="mt-12 card-surface border-dashed py-14 text-center">
-            <p className="font-display text-2xl text-paper">Nenhum artigo publicado ainda.</p>
-            <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-mist">
-              Enquanto isso, você pode entender a{" "}
-              <Link to="/por-que-ter-um-site" className="text-signal hover:underline">
-                importância de ter um site
-              </Link>{" "}
-              ou conhecer o{" "}
-              <Link to="/servicos" className="text-signal hover:underline">
-                serviço de criação de sites profissionais
-              </Link>
+          <Reveal className="mt-14 border-t border-ink/20 pt-10">
+            <p className="font-display text-3xl italic text-clay md:text-4xl">
+              Ainda não há artigos publicados.
             </p>
-          </div>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-bark">
+              Enquanto isso, você pode ver como funciona o meu trabalho ou conversar comigo sobre o
+              seu site.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/servicos" className="btn-base btn-ghost">
+                Ver os serviços
+              </Link>
+              <Link to="/contato" className="btn-base btn-primary">
+                Pedir orçamento
+              </Link>
+            </div>
+          </Reveal>
         ) : (
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {artigos.map((a) => (
-              <article key={a.slug}>
-                <p className="eyebrow">{a.categoria}</p>
-                <h2 className="mt-2 text-xl text-paper">{a.titulo}</h2>
-                <p className="mt-2 text-[15px] leading-relaxed text-mist">{a.resumo}</p>
-              </article>
-            ))}
-          </div>
+          <Reveal className="mt-14">
+            <Ledger>
+              {artigos.map((a) => (
+                <LedgerRow key={a.slug} title={a.titulo}>
+                  {a.resumo}
+                </LedgerRow>
+              ))}
+            </Ledger>
+          </Reveal>
         )}
       </Section>
-
       <FinalCta />
     </>
   );

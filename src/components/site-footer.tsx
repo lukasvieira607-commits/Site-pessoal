@@ -1,33 +1,25 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, MessageCircle } from "lucide-react";
 import { nav, site, whatsappLink } from "@/lib/site";
 
-/** Rodapé com apresentação da marca, navegação e canais de contato. */
+/** Rodapé escuro com apresentação da marca, navegação e canais de contato. */
 export function SiteFooter() {
   return (
-    <footer className="relative mt-24 border-t border-graphite bg-onyx py-14">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-signal/60 to-transparent"
-      />
-      <div className="container-page grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="bg-ink text-paper">
+      <div className="container-page grid gap-12 border-t border-paper/15 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <p className="flex items-center gap-3 font-display text-xl font-semibold tracking-tight text-paper">
-            <span aria-hidden="true" className="logo-mark">
-              {site.marca.split(" ")[0]}
-            </span>
-            {site.marca}
+          <p className="font-display text-3xl tracking-[-0.02em]">{site.marca}</p>
+          <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-paper/70">
+            {site.descricao}
           </p>
-          <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-mist">{site.descricao}</p>
-          <p className="mt-4 font-mono text-xs text-ash">Atendemos clientes em nível nacional</p>
+          <p className="mt-4 text-sm text-paper/55">Atendo clientes em todo o Brasil.</p>
         </div>
 
         <nav aria-label="Rodapé">
-          <p className="eyebrow">Navegação</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ochre">Navegação</p>
           <ul className="mt-5 space-y-2.5">
             {nav.map((item) => (
               <li key={item.to}>
-                <Link to={item.to} className="text-sm text-fog transition-colors hover:text-signal">
+                <Link to={item.to} className="link-line text-[15px] text-paper/80 hover:text-paper">
                   {item.label}
                 </Link>
               </li>
@@ -36,24 +28,22 @@ export function SiteFooter() {
         </nav>
 
         <div>
-          <p className="eyebrow">Contato</p>
-          <ul className="mt-5 space-y-3 text-sm text-fog">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ochre">Contato</p>
+          <ul className="mt-5 space-y-2.5 text-[15px]">
             <li>
               <a
-                className="inline-flex items-center gap-2.5 transition-colors hover:text-signal"
+                className="link-line text-paper/80 hover:text-paper"
                 href={whatsappLink()}
                 rel="noopener"
               >
-                <MessageCircle aria-hidden="true" className="size-4 text-signal" />
-                Conversar no WhatsApp
+                WhatsApp: {site.whatsapp}
               </a>
             </li>
             <li>
               <a
-                className="inline-flex items-center gap-2.5 break-all transition-colors hover:text-signal"
+                className="link-line break-all text-paper/80 hover:text-paper"
                 href={`mailto:${site.email}`}
               >
-                <Mail aria-hidden="true" className="size-4 shrink-0 text-signal" />
                 {site.email}
               </a>
             </li>
@@ -61,8 +51,8 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="container-page mt-12 border-t border-graphite pt-6 font-mono text-xs text-ash">
-        © {new Date().getFullYear()} {site.marca}. Todos os direitos reservados
+      <div className="container-page border-t border-paper/15 py-6 text-sm text-paper/50">
+        © {new Date().getFullYear()} {site.marca}. Todos os direitos reservados.
       </div>
     </footer>
   );
