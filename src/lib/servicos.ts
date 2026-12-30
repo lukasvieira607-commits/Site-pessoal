@@ -12,7 +12,7 @@ export const servicos: Servico[] = [
   {
     slug: "criacao-de-sites",
     titulo: "Criação de sites",
-    resumo: "Do planejamento das páginas à publicação, com o contato sempre a um clique.",
+    resumo: "Planejo as páginas, organizo o conteúdo e publico no seu domínio.",
     texto:
       "Faço o projeto inteiro: planejo as páginas, organizo o conteúdo e publico. A navegação é simples e o caminho até o contato fica sempre curto.",
     itens: [
@@ -26,7 +26,7 @@ export const servicos: Servico[] = [
     slug: "sites-para-empresas",
     titulo: "Sites para empresas",
     resumo:
-      "Apresenta a empresa, os serviços e o contato e responde às dúvidas antes da primeira conversa.",
+      "Apresentam a empresa, os serviços e o contato e respondem às dúvidas antes da primeira conversa.",
     texto:
       "Um site empresarial apresenta a empresa, os serviços e as formas de contato. Ele responde às dúvidas do cliente antes mesmo da primeira conversa.",
     itens: [
@@ -81,7 +81,7 @@ export const servicos: Servico[] = [
   {
     slug: "canais-de-atendimento",
     titulo: "WhatsApp e contato",
-    resumo: "Link direto para o WhatsApp com mensagem pronta, e-mail e redes sociais.",
+    resumo: "Botão de WhatsApp com mensagem pronta, e-mail e redes sociais sempre à mão.",
     texto:
       "Links diretos para WhatsApp, e-mail e redes sociais, sempre à mão e sem cobrir o conteúdo da página.",
     itens: [

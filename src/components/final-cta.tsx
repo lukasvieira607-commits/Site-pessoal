@@ -10,7 +10,7 @@ export function FinalCta() {
         aria-hidden="true"
         className="float-slow absolute -bottom-40 -right-32 -z-10 size-[420px] rounded-full bg-clay md:-right-20 md:size-[620px]"
       />
-      <div className="container-page py-24 md:py-40">
+      <div className="container-page py-20 md:py-32">
         <Reveal>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ochre">
             Vamos começar

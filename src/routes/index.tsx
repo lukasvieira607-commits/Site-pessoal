@@ -191,11 +191,14 @@ function Home() {
           {site.nome}, desenvolvedor web independente
         </p>
 
-        <h1 className="relative z-10 mt-6 text-[clamp(42px,7.2vw,112px)] leading-[0.94] tracking-[-0.035em] text-ink">
+        <h1 className="relative z-10 mt-6 text-[clamp(44px,8.4vw,124px)] leading-[0.94] tracking-[-0.035em] text-ink">
           <span className="block">
-            <Palavras texto="Eu crio" inicio={0} />
-            <span className="hero-word relative" style={{ "--i": 2 } as React.CSSProperties}>
-              <em>sites</em>
+            <Palavras texto="O cliente procura." inicio={0} />
+          </span>
+          <span className="block">
+            <Palavras texto="O seu site" inicio={3} />
+            <span className="hero-word relative" style={{ "--i": 5 } as React.CSSProperties}>
+              <em>responde</em>
               <svg
                 viewBox="0 0 200 14"
                 preserveAspectRatio="none"
@@ -212,17 +215,16 @@ function Home() {
                 />
               </svg>
             </span>
-          </span>
-          <span className="block">
-            <Palavras texto="que o seu cliente entende." inicio={3} />
+            .
           </span>
         </h1>
 
         <p
-          className="fade-up relative z-10 mt-8 max-w-xl text-lg leading-relaxed text-bark"
+          className="fade-up relative z-10 mt-8 max-w-2xl text-lg leading-relaxed text-bark"
           style={{ "--d": "1100ms" } as React.CSSProperties}
         >
-          Faço sites para negócios locais, pequenas empresas e autônomos, em todo o Brasil.
+          Sites para negócios locais, pequenas empresas e autônomos, em todo o Brasil. Serviços,
+          endereço e contato num só lugar, e rápidos no celular.
         </p>
 
         <div
@@ -282,17 +284,17 @@ function Home() {
 
           <Reveal delay={120} className="space-y-6 text-lg leading-relaxed text-bark">
             <p>
-              Sou o {site.nome}. Estudo marketing e desenvolvimento web há dois anos e agora uso
-              isso para fazer sites de verdade para negócios de verdade.
+              Sou o {site.nome} e estudo marketing e desenvolvimento web há dois anos. Agora aplico
+              isso na prática, em sites para negócios reais.
             </p>
             <p>
-              Antes de abrir qualquer editor, quero entender o que o seu negócio vende, para quem e
-              quais perguntas os clientes mais repetem. Depois escrevo os textos com você e monto um
-              site rápido, fácil de ler no celular e simples de manter.
+              Antes de abrir o editor, quero saber o que o seu negócio vende, para quem e o que os
+              clientes mais perguntam. Com isso, escrevemos os textos juntos e eu monto um site
+              rápido, fácil de ler no celular e simples de manter.
             </p>
             <p>
               Não prometo resultado que não depende de mim. Prometo clareza, prazo cumprido e um
-              site bem feito.
+              trabalho bem feito.
             </p>
             <div className="pt-4">
               <Link to="/sobre" className="btn-base btn-ghost">
@@ -307,10 +309,10 @@ function Home() {
         eyebrow="O que eu faço"
         title={
           <>
-            Cada projeto no <em>tamanho</em> que o negócio precisa
+            Do site completo à <em>página única</em>
           </>
         }
-        intro="Não vendo pacote fechado com funcionalidade que você não vai usar."
+        intro="Cada projeto tem o tamanho que o negócio precisa. Não vendo pacote fechado com funcionalidade que você não vai usar."
       >
         <Reveal className="mt-14">
           <Ledger>
@@ -330,18 +332,20 @@ function Home() {
         intro={
           projetos.length === 0
             ? "Aqui só entram trabalhos reais, com segmento, problema e solução. Prefiro não mostrar exemplos inventados. Enquanto isso, me conte sobre o seu negócio e eu mostro como o site seria estruturado."
-            : "Trabalhos reais, com o segmento, o problema e a solução de cada um."
+            : "Trabalhos reais, do jeito que estão no ar. Cada projeto mostra o que o site entrega para o negócio."
         }
       >
         <ProjectsShowcase />
-        <Reveal className="mt-14">
-          <Link to="/contato" className="btn-base btn-primary">
-            Contar sobre o meu negócio
-          </Link>
-        </Reveal>
+        {projetos.length === 0 && (
+          <Reveal className="mt-14">
+            <Link to="/contato" className="btn-base btn-primary">
+              Contar sobre o meu negócio
+            </Link>
+          </Reveal>
+        )}
       </Section>
 
-      <section className="bg-ink py-20 text-paper md:py-32">
+      <section className="bg-ink py-16 text-paper md:py-24">
         <div className="container-page">
           <Reveal className="max-w-4xl">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ochre">

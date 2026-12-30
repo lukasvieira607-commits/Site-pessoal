@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { projetos } from "@/lib/projetos";
 
 /** Estrutura de página usada em cada cartão da faixa. */
 type Layout = "hero" | "split" | "grid" | "center";
@@ -9,9 +10,11 @@ interface RibbonItem {
   bg: string;
   fg: string;
   layout: Layout;
+  /** Print de um projeto real. Quando existe, o cartão mostra a imagem no lugar do esquema. */
+  image?: string;
 }
 
-const items: RibbonItem[] = [
+const wireframes: RibbonItem[] = [
   { label: "Restaurante", bg: "var(--color-clay-soft)", fg: "var(--color-linen)", layout: "hero" },
   { label: "Barbearia", bg: "var(--color-ink)", fg: "var(--color-paper)", layout: "split" },
   { label: "Clínica", bg: "var(--color-linen)", fg: "var(--color-ink)", layout: "grid" },
@@ -25,6 +28,31 @@ const items: RibbonItem[] = [
   { label: "Consultório", bg: "var(--color-sand)", fg: "var(--color-clay)", layout: "split" },
   { label: "Prestador", bg: "var(--color-clay-soft)", fg: "var(--color-ink)", layout: "center" },
 ];
+
+/** Quantidade de cartões que existem na faixa (os esquemas completam o que faltar de projetos). */
+const MAX_CARDS = 12;
+
+/**
+ * Monta os cartões da faixa. Os projetos reais entram espalhados entre os esquemas de segmento,
+ * e cada projeto aparece uma única vez por volta, para a faixa não repetir a mesma tela.
+ */
+function montarItens(): RibbonItem[] {
+  const lista = wireframes.slice(0, MAX_CARDS);
+  const reais = projetos.flatMap((p) => (p.imagem ? [{ p, src: p.imagem.src }] : []));
+  const passo = Math.max(1, Math.floor(MAX_CARDS / Math.max(1, reais.length)));
+  reais.slice(0, MAX_CARDS).forEach(({ p, src }, j) => {
+    lista[(2 + j * passo) % MAX_CARDS] = {
+      label: p.nomeCurto ?? p.nome,
+      bg: "var(--color-ink)",
+      fg: "var(--color-paper)",
+      layout: "hero",
+      image: src,
+    };
+  });
+  return lista;
+}
+
+const items = montarItens();
 
 /** Ponto da trajetória, com a distância acumulada desde o início. */
 interface PathPoint {
@@ -130,11 +158,11 @@ export function Ribbon() {
 
       const p0: Pt = [-0.12 * W, 1.12 * H];
       const c1: Pt = [0.18 * W, 1.0 * H];
-      const c2: Pt = [0.3 * W, 0.76 * H];
-      const p1: Pt = [0.55 * W, 0.82 * H];
-      const c3: Pt = [0.8 * W, 0.86 * H];
-      const c4: Pt = [0.88 * W, 0.6 * H];
-      const p2: Pt = [1.14 * W, 0.6 * H];
+      const c2: Pt = [0.3 * W, 0.86 * H];
+      const p1: Pt = [0.55 * W, 0.94 * H];
+      const c3: Pt = [0.8 * W, 0.97 * H];
+      const c4: Pt = [0.88 * W, 0.72 * H];
+      const p2: Pt = [1.14 * W, 0.72 * H];
 
       const raw: Pt[] = [];
       for (let i = 0; i <= 120; i++) raw.push(bezier(p0, c1, c2, p1, i / 120));
@@ -193,7 +221,8 @@ export function Ribbon() {
           return;
         }
         const p = sample(s);
-        const scale = 0.84 + 0.24 * Math.sin(Math.PI * (s / total));
+        const destaque = items[i]?.image ? 1.12 : 1;
+        const scale = (0.84 + 0.24 * Math.sin(Math.PI * (s / total))) * destaque;
         card.style.opacity = "1";
         card.style.transform = `translate3d(${p.x - cardW / 2}px, ${p.y - cardH / 2}px, 0) rotate(${p.angle * 0.6}rad) scale(${scale})`;
       });
@@ -250,7 +279,7 @@ export function Ribbon() {
           ref={(node) => {
             cards.current[i] = node;
           }}
-          className="rb-card"
+          className={`rb-card ${item.image ? "rb-real" : ""}`}
           style={{ "--bg": item.bg, "--fg": item.fg } as React.CSSProperties}
         >
           <div className="rb-bar">
@@ -258,9 +287,13 @@ export function Ribbon() {
             <i />
             <i />
           </div>
-          <div className="rb-body">
-            <CardBody layout={item.layout} />
-          </div>
+          {item.image ? (
+            <img src={item.image} alt="" className="rb-shot" decoding="async" draggable={false} />
+          ) : (
+            <div className="rb-body">
+              <CardBody layout={item.layout} />
+            </div>
+          )}
           <span className="rb-label">{item.label}</span>
         </div>
       ))}

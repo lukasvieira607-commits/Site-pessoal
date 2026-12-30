@@ -20,7 +20,7 @@ export function Section({
   titleAs?: "h1" | "h2";
 }) {
   return (
-    <As id={id} className="container-page scroll-mt-24 py-20 md:py-32">
+    <As id={id} className="container-page scroll-mt-24 py-16 md:py-24">
       {(eyebrow || title || intro) && (
         <Reveal className="max-w-4xl">
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}

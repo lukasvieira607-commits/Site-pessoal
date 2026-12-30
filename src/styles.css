@@ -455,6 +455,34 @@
   opacity: 0.8;
 }
 
+/* Telinha de um projeto real: print do site, moldura de terracota e etiqueta sobre a imagem. */
+.rb-real {
+  box-shadow:
+    0 26px 50px -24px color-mix(in oklab, var(--color-ink) 80%, transparent),
+    0 0 0 2px var(--color-clay);
+}
+.rb-shot {
+  position: absolute;
+  left: 0;
+  top: 26px;
+  width: 100%;
+  height: calc(100% - 26px);
+  object-fit: cover;
+  object-position: top;
+}
+.rb-real .rb-label {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 26px 13px 9px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 1;
+  color: var(--color-paper);
+  background: linear-gradient(transparent, color-mix(in oklab, var(--color-ink) 88%, transparent));
+}
+
 /* Perguntas frequentes: o conteúdo abre com transição suave onde o navegador permite. */
 .faq details::details-content {
   block-size: 0;
